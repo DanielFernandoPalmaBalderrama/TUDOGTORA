@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Historial de Citas - Tu Dogtora</title>
+    <!-- BOOTSTRAP STYLES-->
+    <link href="assets/css/bootstrap.css" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES-->
+    <link href="assets/css/font-awesome.css" rel="stylesheet" />
+    <!-- CUSTOM STYLES-->
+    <link href="assets/css/custom.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #438590; /* Lila suave */
+        }
+        .navbar-inverse {
+            background-color: #438590;
+            border-color: #165264;
+        }
+        .navbar-inverse .navbar-brand, .navbar-inverse .navbar-nav > li > a {
+            color: #fff !important;
+        }
+        .navbar-side {
+            background-color: #25787a;
+        }
+        .panel-heading {
+            background-color: #438590 !important;
+            color: white !important;
+        }
+        .btn-lila {
+            background-color: #438590;
+            color: white;
+        }
+        .btn-lila:hover {
+            background-color: #438590;
+        }
+        .label {
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- NAVBAR SUPERIOR -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="#"><i class="fa fa-paw"></i>&nbsp;TU DOGTORA</a>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="index.html">Ver Sitio Web</a></li>
+                    <li><a href="#">Soporte</a></li>
+                    <li><a href="#">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV LATERAL -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li class="text-center user-image-back">
+                        <img src="assets/img/find_user.png" class="img-responsive" alt="Perfil Veterinario" />
+                    </li>
+                    <li><a href="index1.html"><i class="fa fa-home"></i> Panel Principal</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-paw"></i> Gestión de Mascotas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="registro_mascota.html">Registrar Mascota</a></li>
+                            <li><a href="lista_mascotas.html">Ver Mascotas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-calendar"></i> Citas y Consultas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="nueva_cita.html">Agendar Cita</a></li>
+                            <li><a href="historial_citas.html">Historial de Citas</a></li>
+                        </ul>
+                    </li>
+                    <li class="active">
+                        <a href="productos.html"><i class="fa fa-medkit"></i> Productos y Servicios</a>
+                    </li>
+                    <li><a href="reportes.html"><i class="fa fa-bar-chart-o"></i> Reportes</a></li>
+                </ul>
+            </div>
+        </nav>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="page-wrapper">
+            <div id="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>Historial de Citas</h2>
+                        <h5>Consulta las citas registradas por estado</h5>
+                    </div>
+                </div>
+                <hr />
+                
+                <!-- Contadores -->
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="panel panel-primary">
+                            <div class="panel-body">
+                                <i class="fa fa-clock-o fa-3x"></i>
+                                <h3>10</h3>
+                                <p>Pendientes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-warning">
+                            <div class="panel-body">
+                                <i class="fa fa-stethoscope fa-3x"></i>
+                                <h3>5</h3>
+                                <p>En Proceso</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-success">
+                            <div class="panel-body">
+                                <i class="fa fa-check fa-3x"></i>
+                                <h3>20</h3>
+                                <p>Completadas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel panel-danger">
+                            <div class="panel-body">
+                                <i class="fa fa-times fa-3x"></i>
+                                <h3>3</h3>
+                                <p>Canceladas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtro -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Filtrar por Estado:</label>
+                        <select id="estadoFiltro" class="form-control">
+                            <option value="todos">Todos</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="proceso">En Proceso</option>
+                            <option value="completada">Completada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <br>
+                        <button class="btn btn-lila" onclick="filtrarCitas()">Aplicar Filtro</button>
+                    </div>
+                </div>
+
+                <hr />
+
+                <!-- Tabla -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">Listado de Citas Registradas</div>
+                            <div class="panel-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" id="tablaCitas">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Mascota</th>
+                                                <th>Propietario</th>
+                                                <th>Fecha</th>
+                                                <th>Motivo</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr data-estado="pendiente">
+                                                <td>1</td>
+                                                <td>Luna</td>
+                                                <td>María López</td>
+                                                <td>12/11/2025</td>
+                                                <td>Vacunación</td>
+                                                <td><span class="label label-primary">Pendiente</span></td>
+                                            </tr>
+                                            <tr data-estado="proceso">
+                                                <td>2</td>
+                                                <td>Rocky</td>
+                                                <td>Paola García</td>
+                                                <td>13/11/2025</td>
+                                                <td>Chequeo general</td>
+                                                <td><span class="label label-warning">En Proceso</span></td>
+                                            </tr>
+                                            <tr data-estado="completada">
+                                                <td>3</td>
+                                                <td>Misu</td>
+                                                <td>Juan Pérez</td>
+                                                <td>10/11/2025</td>
+                                                <td>Control postoperatorio</td>
+                                                <td><span class="label label-success">Completada</span></td>
+                                            </tr>
+                                            <tr data-estado="cancelada">
+                                                <td>4</td>
+                                                <td>Tommy</td>
+                                                <td>Luis Canedo</td>
+                                                <td>09/11/2025</td>
+                                                <td>Emergencia</td>
+                                                <td><span class="label label-danger">Cancelada</span></td>
+                                            </tr>
+                                            <tr data-estado="completada">
+                                                <td>5</td>
+                                                <td>Max</td>
+                                                <td>Lucía Flores</td>
+                                                <td>08/11/2025</td>
+                                                <td>Desparasitación</td>
+                                                <td><span class="label label-success">Completada</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progreso general -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Progreso de Citas Atendidas</h4>
+                        <div class="progress progress-striped active">
+                            <div class="progress-bar progress-bar-success" role="progressbar" 
+                                 style="width: 70%">
+                                70% completadas
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="assets/js/jquery-1.10.2.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script>
+        function filtrarCitas() {
+            const filtro = document.getElementById('estadoFiltro').value;
+            const filas = document.querySelectorAll('#tablaCitas tbody tr');
+            filas.forEach(fila => {
+                const estado = fila.getAttribute('data-estado');
+                fila.style.display = (filtro === 'todos' || filtro === estado) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

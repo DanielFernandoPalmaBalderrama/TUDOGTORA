@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita | Tu Dogtora</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <!-- FONTAWESOME -->
+    <link href="assets/css/font-awesome.css" rel="stylesheet">
+    <!-- CUSTOM -->
+    <link href="assets/css/custom.css" rel="stylesheet">
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f7f9fc; }
+        .navbar { background-color: #46bbab !important; border: none; }
+        .navbar-brand { font-weight: 600; letter-spacing: 1px; }
+        h2, h4 { font-weight: 600; color: #36837c; }
+        .card { background: #fff; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 30px; margin-bottom: 40px; }
+        .form-control, .form-select { border-radius: 10px; }
+        .btn-primary { background-color: #36837c; border: none; }
+        .btn-primary:hover { background-color: #2e6b65; }
+        footer { text-align: center; padding: 15px; color: #666; font-size: 14px; }
+        .text-center { text-align: center; }
+        .g-3 { gap: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .mt-3 { margin-top: 20px; }
+        /* Estilos del Modal */
+        .modal-header { background-color: #46bbab; color: #fff; border-top-left-radius: 20px; border-top-right-radius: 20px; }
+        .modal-body { padding: 30px; }
+        .modal-content { border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- NAVBAR SUPERIOR -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="#"><i class="fa fa-paw"></i>&nbsp;TU DOGTORA</a>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Ver Sitio Web</a></li>
+                    <li><a href="#">Soporte</a></li>
+                    <li><a href="#">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV LATERAL -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li class="text-center user-image-back">
+                        <img src="assets/img/find_user.png" class="img-responsive" alt="Perfil Veterinario" />
+                    </li>
+                    <li><a href="index1.html"><i class="fa fa-home"></i> Panel Principal</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-paw"></i> Gestión de Mascotas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="registro_mascota.html">Registrar Mascota</a></li>
+                            <li><a href="lista_mascotas.html">Ver Mascotas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-calendar"></i> Citas y Consultas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="nueva_cita.html">Agendar Cita</a></li>
+                            <li><a href="historial_citas.html">Historial de Citas</a></li>
+                        </ul>
+                    </li>
+                    <li class="active">
+                        <a href="productos.html"><i class="fa fa-medkit"></i> Productos y Servicios</a>
+                    </li>
+                    <li><a href="reportes.html"><i class="fa fa-bar-chart-o"></i> Reportes</a></li>
+                </ul>
+            </div>
+        </nav>
+
+<!-- /. NAV SIDE  -->
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="container" style="margin-top:100px;">
+            <div class="text-center">
+                <button class="btn btn-primary btn-lg" data-toggle="modal" data-target="#modalCita">
+                    <i class="fa fa-calendar-plus"></i> Agendar Nueva Cita
+                </button>
+            </div>
+
+            <!-- INFO GENERAL -->
+            <div class="card mt-3">
+                <h4 class="text-center">Información General</h4>
+                <p class="text-center">
+                    <strong>Tu Dogtora</strong> 
+                </p>
+                <p class="text-center">
+                    Dirección: Av. Principal #123 - Zona Central<br>
+                    Teléfono: (591) 700-00000<br>
+                    Horarios de atención: Lunes a Sábado de 8:00 a 20:00
+                </p>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal fade" id="modalCita" tabindex="-1" role="dialog" aria-labelledby="modalCitaLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalCitaLabel"><i class="fa fa-calendar-plus"></i> Agendar Cita</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formCitaModal">
+                            <div class="g-3">
+                                <input type="text" class="form-control" id="nombreMascotaModal" placeholder="Nombre de la Mascota" required>
+                                <input type="text" class="form-control" id="nombrePropietarioModal" placeholder="Nombre del Propietario" required>
+                                <select class="form-select" id="especieModal" required>
+                                    <option value="">Seleccionar Especie</option>
+                                    <option>Perro</option>
+                                    <option>Gato</option>
+                                    <option>Ave</option>
+                                    <option>Otro</option>
+                                </select>
+                                <input type="text" class="form-control" id="razaModal" placeholder="Raza">
+                                <input type="tel" class="form-control" id="telefonoModal" placeholder="Teléfono de Contacto" required>
+                                <input type="date" class="form-control" id="fechaModal" required>
+                                <input type="time" class="form-control" id="horaModal" required>
+                                <textarea class="form-control" id="motivoModal" rows="3" placeholder="Motivo de la cita"></textarea>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Agendar Cita</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            © 2025 Tu Dogtora | Sistema de Gestión Veterinaria
+        </footer>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/jquery-1.10.2.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script>
+        // Función WhatsApp para modal
+        document.getElementById("formCitaModal").addEventListener("submit", function(e){
+            e.preventDefault();
+            const nombrePropietario = document.getElementById("nombrePropietarioModal").value;
+            const nombreMascota = document.getElementById("nombreMascotaModal").value;
+            const fecha = document.getElementById("fechaModal").value;
+            const hora = document.getElementById("horaModal").value;
+            const telefono = document.getElementById("telefonoModal").value;
+
+            const mensaje = `Hola Somos TU DOGTORA ${nombrePropietario}, tu cita para ${nombreMascota} ha sido agendada el ${fecha} a las ${hora} te esperamos ese dia con tu mascotita ten buen inicio de semana .`;
+            const urlWhatsApp = `https://api.whatsapp.com/send?phone=${telefono}&text=${encodeURIComponent(mensaje)}`;
+
+            window.open(urlWhatsApp, "_blank");
+            $('#modalCita').modal('hide'); // Cierra el modal
+        });
+    </script>
+</body>
+</html>

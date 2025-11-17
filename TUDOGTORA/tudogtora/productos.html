@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos y Servicios - Tu Dogtora</title>
+    <!-- BOOTSTRAP STYLES -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES -->
+    <link href="assets/css/font-awesome.css" rel="stylesheet" />
+    <!-- CUSTOM STYLES -->
+    <link href="assets/css/custom.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #54abb1;
+        }
+        .navbar-inverse {
+            background-color: #54abb1;
+            border-color: #347b88;
+        }
+        .navbar-inverse .navbar-brand, .navbar-inverse .navbar-nav > li > a {
+            color: #fff !important;
+        }
+        .navbar-side {
+            background-color: #4c8c9c;
+        }
+        .panel-heading {
+            background-color: #54abb1 !important;
+            color: white !important;
+        }
+        .btn-lila {
+            background-color: #54abb1;
+            color: white;
+        }
+        .btn-lila:hover {
+            background-color: #438590;
+        }
+        .modal-header {
+            background-color: #54abb1;
+            color: white;
+        }
+        .label {
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- NAVBAR SUPERIOR -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="#"><i class="fa fa-paw"></i>&nbsp;TU DOGTORA</a>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Ver Sitio Web</a></li>
+                    <li><a href="#">Soporte</a></li>
+                    <li><a href="#">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV LATERAL -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li class="text-center user-image-back">
+                        <img src="assets/img/find_user.png" class="img-responsive" alt="Perfil Veterinario" />
+                    </li>
+                    <li><a href="index1.html"><i class="fa fa-home"></i> Panel Principal</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-paw"></i> Gestión de Mascotas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="registro_mascota.html">Registrar Mascota</a></li>
+                            <li><a href="lista_mascotas.html">Ver Mascotas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-calendar"></i> Citas y Consultas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="nueva_cita.html">Agendar Cita</a></li>
+                            <li><a href="historial_citas.html">Historial de Citas</a></li>
+                        </ul>
+                    </li>
+                    <li class="active">
+                        <a href="productos.html"><i class="fa fa-medkit"></i> Productos y Servicios</a>
+                    </li>
+                    <li><a href="reportes.html"><i class="fa fa-bar-chart-o"></i> Reportes</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="page-wrapper">
+            <div id="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>Gestión de Productos y Servicios</h2>
+                        <h5>Administra los medicamentos, cirugías y otros servicios veterinarios</h5>
+                    </div>
+                </div>
+                <hr />
+
+                <!-- BOTÓN NUEVO PRODUCTO -->
+                <div class="row">
+                    <div class="col-md-12 text-right">
+                        <button class="btn btn-lila" data-toggle="modal" data-target="#modalProducto">
+                            <i class="fa fa-plus"></i> Nuevo Producto / Servicio
+                        </button>
+                    </div>
+                </div>
+                <br />
+
+                <!-- TABLA DE PRODUCTOS -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">Listado de Productos y Servicios</div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hover" id="tablaProductos">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th>Precio (Bs)</th>
+                                        <th>Stock</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Vacuna Antirrábica</td>
+                                        <td>Vacunación</td>
+                                        <td>60</td>
+                                        <td>Disponible</td>
+                                        <td><span class="label label-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-xs"><i class="fa fa-pencil"></i></button>
+                                            <button class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Cirugía de Esterilización</td>
+                                        <td>Cirugías</td>
+                                        <td>350</td>
+                                        <td>-</td>
+                                        <td><span class="label label-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-xs"><i class="fa fa-pencil"></i></button>
+                                            <button class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Antipulgas Frontline</td>
+                                        <td>Medicamento</td>
+                                        <td>45</td>
+                                        <td>12</td>
+                                        <td><span class="label label-success">Activo</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-xs"><i class="fa fa-pencil"></i></button>
+                                            <button class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Consulta General</td>
+                                        <td>Servicio</td>
+                                        <td>100</td>
+                                        <td>-</td>
+                                        <td><span class="label label-primary">Promoción</span></td>
+                                        <td>
+                                            <button class="btn btn-warning btn-xs"><i class="fa fa-pencil"></i></button>
+                                            <button class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL NUEVO PRODUCTO -->
+                <div class="modal fade" id="modalProducto" tabindex="-1" role="dialog" aria-labelledby="modalProductoLabel">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title" id="modalProductoLabel"><i class="fa fa-plus"></i> Nuevo Producto / Servicio</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form id="formProducto">
+                                    <div class="form-group">
+                                        <label>Nombre:</label>
+                                        <input type="text" class="form-control" placeholder="Ej. Vacuna Antirrábica" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Categoría:</label>
+                                        <select class="form-control" required>
+                                            <option value="">Seleccione una categoría</option>
+                                            <option>Medicamento</option>
+                                            <option>Cirugías</option>
+                                            <option>Vacunación</option>
+                                            <option>Servicio</option>
+                                            <option>Accesorios</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Precio (Bs):</label>
+                                        <input type="number" class="form-control" placeholder="Ej. 100" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Stock:</label>
+                                        <input type="number" class="form-control" placeholder="Ej. 15" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Estado:</label>
+                                        <select class="form-control">
+                                            <option>Activo</option>
+                                            <option>Inactivo</option>
+                                            <option>Promoción</option>
+                                        </select>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                                <button type="button" class="btn btn-lila">Guardar Producto</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="assets/js/jquery-1.10.2.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultas | Tu Dogtora</title>
+
+<!-- BOOTSTRAP -->
+<link href="assets/css/bootstrap.css" rel="stylesheet">
+<link href="assets/css/font-awesome.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f7f9fc; margin:0; }
+    
+    /* NAVBAR */
+    .navbar { background-color: #fcfcfd !important; border: none; }
+    .navbar-brand, .navbar-nav li a { color: #3794a0 !important; }
+    .navbar-brand { font-weight: 600; letter-spacing: 1px; }
+    
+    h2, h4 { font-weight: 600; color: #36837c; }
+    .btn-primary { background-color: #36837c; border: none; }
+    .btn-primary:hover { background-color: #2e6b65; }
+    footer { text-align: center; padding: 15px; color: #666; font-size: 14px; }
+
+    /* Sidebar */
+    .sidebar-collapse { background-color: #6dafc3; min-height: 100vh; position: fixed; width: 220px; }
+    .nav > li > a { color: #fff; }
+    .nav-second-level li a { color: #f0f0f0; }
+    .nav-second-level li a:hover { color: #fff; }
+    .user-image-back { margin: 20px 0; }
+
+    /* Contenedor principal */
+    #main-content { 
+        margin-left: 220px; /* ancho del sidebar */
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+    }
+
+    /* Card */
+    .card { background: #fff; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 20px; margin-bottom: 40px; }
+
+    /* Board Kanban */
+    .board { 
+        display: flex; 
+        gap: 20px; 
+        margin-top: 30px; 
+        flex-wrap: wrap; 
+        z-index: 1; 
+        position: relative;
+    }
+
+    .column { 
+        flex: 1; 
+        background-color: #e9f5f2; 
+        border-radius: 20px; 
+        padding: 20px; 
+        min-width: 300px; 
+    }
+
+    .column h4 { text-align: center; color: #36837c; }
+    .consulta { background: #fff; padding: 15px; margin: 10px 0; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .consulta p { margin: 5px 0; }
+    .progress { height: 20px; border-radius: 10px; margin-top: 10px; }
+    .progress-bar { font-weight: 500; }
+</style>
+</head>
+<body>
+    <div id="wrapper">
+        <!-- NAVBAR SUPERIOR -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="#"><i class="fa fa-paw"></i>&nbsp;TU DOGTORA</a>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Ver Sitio Web</a></li>
+                    <li><a href="#">Soporte</a></li>
+                    <li><a href="#">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV LATERAL -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li class="text-center user-image-back">
+                        <img src="assets/img/find_user.png" class="img-responsive" alt="Perfil Veterinario" />
+                    </li>
+                    <li><a href="index1.html"><i class="fa fa-home"></i> Panel Principal</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-paw"></i> Gestión de Mascotas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="registro_mascota.html">Registrar Mascota</a></li>
+                            <li><a href="lista_mascotas.html">Ver Mascotas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-calendar"></i> Citas y Consultas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="nueva_cita.html">Agendar Cita</a></li>
+                            <li><a href="historial_citas.html">Historial de Citas</a></li>
+                        </ul>
+                    </li>
+                    <li class="active">
+                        <a href="productos.html"><i class="fa fa-medkit"></i> Productos y Servicios</a>
+                    </li>
+                    <li><a href="reportes.html"><i class="fa fa-bar-chart-o"></i> Reportes</a></li>
+                </ul>
+            </div>
+        </nav>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="main-content">
+        <div class="card">
+            <h2 class="text-center"><i class="fa fa-user-md"></i> Consultas</h2>
+            <p class="text-center text-muted">Gestiona tus consultas de manera visual y actualiza su estado fácilmente</p>
+
+            <!-- BARRAS DE PROGRESO -->
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h5>Pendientes: <span id="pctPendientes">0%</span></h5>
+                    <div class="progress">
+                        <div id="barPendientes" class="progress-bar bg-warning" style="width:0%">0%</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Completadas: <span id="pctCompletadas">0%</span></h5>
+                    <div class="progress">
+                        <div id="barCompletadas" class="progress-bar bg-success" style="width:0%">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLERO KANBAN -->
+            <div class="board">
+                <div class="column" id="pendientes">
+                    <h4>Pendientes</h4>
+                    <div class="consulta" data-id="1">
+                        <p><strong>Mascota:</strong> Firulais</p>
+                        <p><strong>Propietario:</strong> Juan Pérez</p>
+                        <p><strong>Fecha:</strong> 2025-11-15</p>
+                        <p><strong>Hora:</strong> 10:00</p>
+                        <button class="btn btn-primary btn-sm completar">Marcar como Completada</button>
+                    </div>
+                    <div class="consulta" data-id="2">
+                        <p><strong>Mascota:</strong> Rex</p>
+                        <p><strong>Propietario:</strong> Carlos Díaz</p>
+                        <p><strong>Fecha:</strong> 2025-11-16</p>
+                        <p><strong>Hora:</strong> 09:30</p>
+                        <button class="btn btn-primary btn-sm completar">Marcar como Completada</button>
+                    </div>
+                </div>
+
+                <div class="column" id="completadas">
+                    <h4>Completadas</h4>
+                    <div class="consulta" data-id="3">
+                        <p><strong>Mascota:</strong> Misu</p>
+                        <p><strong>Propietario:</strong> Laura Gómez</p>
+                        <p><strong>Fecha:</strong> 2025-11-12</p>
+                        <p><strong>Hora:</strong> 14:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Tu Dogtora | Sistema de Gestión Veterinaria
+    </footer>
+</div>
+
+<script src="assets/js/jquery-1.10.2.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script>
+    function actualizarProgreso() {
+        const pendientes = document.querySelectorAll("#pendientes .consulta").length;
+        const completadas = document.querySelectorAll("#completadas .consulta").length;
+        const total = pendientes + completadas;
+        const pctPendientes = total ? Math.round((pendientes/total)*100) : 0;
+        const pctCompletadas = total ? Math.round((completadas/total)*100) : 0;
+
+        document.getElementById("barPendientes").style.width = pctPendientes + "%";
+        document.getElementById("barPendientes").textContent = pctPendientes + "%";
+        document.getElementById("pctPendientes").textContent = pctPendientes + "%";
+
+        document.getElementById("barCompletadas").style.width = pctCompletadas + "%";
+        document.getElementById("barCompletadas").textContent = pctCompletadas + "%";
+        document.getElementById("pctCompletadas").textContent = pctCompletadas + "%";
+    }
+
+    document.querySelectorAll(".completar").forEach(btn => {
+        btn.addEventListener("click", function(){
+            const consulta = this.closest(".consulta");
+            document.getElementById("completadas").appendChild(consulta);
+            this.remove();
+            actualizarProgreso();
+        });
+    });
+
+    actualizarProgreso();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes - Tu Dogtora</title>
+
+    <!-- BOOTSTRAP STYLES -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES -->
+    <link href="assets/css/font-awesome.css" rel="stylesheet" />
+    <!-- CUSTOM STYLES -->
+    <link href="assets/css/custom.css" rel="stylesheet" />
+    <!-- GOOGLE FONTS -->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
+
+    <style>
+        body {
+            background-color: #fff;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h2 {
+            color: #1b8b9a;
+            font-weight: 700;
+        }
+
+        .panel-heading {
+            background-color: #1b8b9a !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #2ca3b3;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #2ca3b3;
+        }
+
+        .table th {
+            background-color: #f3e5f5;
+            color: #2ca3b3;
+        }
+
+        .navbar-inverse {
+            background-color: #1b819a;
+            border-color: #1b8b9a;
+        }
+
+        .navbar-side {
+            background-color: #ede7f6;
+        }
+
+        .nav > li > a {
+            color: #2ca3b3;
+        }
+
+        .nav > li > a:hover {
+            background-color: #d1c4e9;
+            color: #1b6692;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <!-- NAVBAR SUPERIOR -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="#"><i class="fa fa-paw"></i>&nbsp;TU DOGTORA</a>
+                </div>
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="index.html">Ver Sitio Web</a></li>
+                    <li><a href="#">Soporte</a></li>
+                    <li><a href="#">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- NAV LATERAL -->
+        <nav class="navbar-default navbar-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav" id="main-menu">
+                    <li class="text-center user-image-back">
+                        <img src="assets/img/find_user.png" class="img-responsive" alt="Perfil Veterinario" />
+                    </li>
+                    <li><a href="index1.html"><i class="fa fa-home"></i> Panel Principal</a></li>
+                    <li>
+                        <a href="#"><i class="fa fa-paw"></i> Gestión de Mascotas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="registro_mascota.html">Registrar Mascota</a></li>
+                            <li><a href="lista_mascotas.html">Ver Mascotas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-calendar"></i> Citas y Consultas<span class="fa arrow"></span></a>
+                        <ul class="nav nav-second-level">
+                            <li><a href="nueva_cita.html">Agendar Cita</a></li>
+                            <li><a href="historial_citas.html">Historial de Citas</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="productos.html"><i class="fa fa-medkit"></i> Productos y Servicios</a>
+                    </li>
+                    <li class="active">
+                        <a href="reportes.html"><i class="fa fa-bar-chart-o"></i> Reportes</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="page-wrapper">
+            <div id="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2>Generar Reportes - Tu Dogtora</h2>
+                        <h5>Filtra por mes y tipo de servicio para generar tus informes</h5>
+                        <hr />
+                    </div>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Seleccionar Mes</label>
+                        <select id="mes" class="form-control">
+                            <option value="">-- Seleccione --</option>
+                            <option value="01">Enero</option>
+                            <option value="02">Febrero</option>
+                            <option value="03">Marzo</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Mayo</option>
+                            <option value="06">Junio</option>
+                            <option value="07">Julio</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Tipo de Servicio</label>
+                        <select id="tipoServicio" class="form-control">
+                            <option value="">-- Seleccione --</option>
+                            <option value="Consulta">Consulta</option>
+                            <option value="Vacunación">Vacunación</option>
+                            <option value="Cirugía">Cirugía</option>
+                            <option value="Desparasitación">Desparasitación</option>
+                            <option value="Control">Control General</option>
+                            <option value="Venta">Venta de Producto</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4" style="margin-top:25px;">
+                        <button class="btn btn-primary" onclick="generarReporte()">Generar</button>
+                        <button class="btn btn-success" onclick="exportarPDF()">Exportar PDF</button>
+                    </div>
+                </div>
+
+                <hr />
+
+                <!-- TABLA RESULTADOS -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">Resultados del Reporte</div>
+                            <div class="panel-body">
+                                <div class="table-responsive">
+                                    <table id="tablaReporte" class="table table-striped table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Fecha</th>
+                                                <th>Servicio</th>
+                                                <th>Mascota</th>
+                                                <th>Propietario</th>
+                                                <th>Total (Bs)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>05/11/2025</td>
+                                                <td>Vacunación</td>
+                                                <td>Luna</td>
+                                                <td>María López</td>
+                                                <td>80</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>07/11/2025</td>
+                                                <td>Consulta</td>
+                                                <td>Rocky</td>
+                                                <td>Paola García</td>
+                                                <td>50</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>09/11/2025</td>
+                                                <td>Venta de Producto</td>
+                                                <td>Misu</td>
+                                                <td>Juan Pérez</td>
+                                                <td>120</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIE DE PÁGINA -->
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <p><strong>Tu Dogtora</strong> - Sistema de Gestión Veterinaria | © 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/jquery-1.10.2.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.metisMenu.js"></script>
+    <script src="assets/js/custom.js"></script>
+
+    <!-- PDF EXPORT -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        function generarReporte() {
+            const mes = document.getElementById("mes").value;
+            const tipo = document.getElementById("tipoServicio").value;
+
+            if (!mes || !tipo) {
+                alert("Por favor, seleccione mes y tipo de servicio.");
+                return;
+            }
+
+            alert("Reporte generado para el mes " + mes + " y servicio " + tipo + ".");
+        }
+
+        async function exportarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'pt', 'a4');
+            const contenido = document.getElementById("tablaReporte");
+
+            await html2canvas(contenido).then(canvas => {
+                const imgData = canvas.toDataURL("image/png");
+                const imgWidth = 550;
+                const pageHeight = 780;
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 40;
+
+                doc.text("Reporte de Servicios - Tu Dogtora", 40, 30);
+                doc.addImage(imgData, "PNG", 30, position, imgWidth, imgHeight);
+                doc.save("Reporte_TuDogtora.pdf");
+            });
+        }
+    </script>
+</body>
+</html>

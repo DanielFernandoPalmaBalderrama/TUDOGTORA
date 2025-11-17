@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Iniciar Sesión - Tu Dogtora</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+  body {
+      background: linear-gradient(135deg,#e6d7ff,#f9f5ff);
+      font-family: 'Poppins', sans-serif;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+  }
+
+  .card-login {
+      width:100%;
+      max-width:420px;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      background:#fff;
+      padding:30px;
+  }
+
+  .brand {
+      color:#0dadad;
+      font-weight:700;
+      font-size:1.6rem;
+      text-align:center;
+      margin-bottom:6px;
+  }
+
+  .brand .fa-paw { margin-right:8px; }
+
+  .lead {
+      color:#6b6b6b;
+      text-align:center;
+      margin-bottom:18px;
+  }
+
+  .form-control { border-radius:10px; }
+
+  .btn-login {
+      background:#0d95ad;
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      padding:10px 14px;
+      width:100%;
+      transition:0.3s;
+  }
+
+  .btn-login:hover {
+      background:#0b9b8f;
+  }
+
+  .small-muted {
+      color:#777;
+      text-align:center;
+      margin-top:14px;
+  }
+</style>
+</head>
+<body>
+
+  <main class="card-login">
+    <div class="brand"><i class="fa fa-paw"></i> TU DOGTORA</div>
+    <p class="lead">Inicia sesión para acceder al panel</p>
+
+    <form id="loginForm" novalidate>
+      <div class="mb-3">
+        <label for="usuario" class="form-label">Usuario</label>
+        <input type="text" id="usuario" class="form-control" placeholder="Ingrese su usuario" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="contrasena" class="form-label">Contraseña</label>
+        <input type="password" id="contrasena" class="form-control" placeholder="Ingrese su contraseña" required />
+      </div>
+
+      <button type="submit" class="btn-login">Iniciar Sesión</button>
+    </form>
+
+    <div class="small-muted">
+      © 2025 Tu Dogtora. Todos los derechos reservados.
+    </div>
+  </main>
+
+<script>
+  // Validación del login
+  (function(){
+    const usuarios = {
+      "noemi": "1234",
+      "susana": "123"
+    };
+
+    const form = document.getElementById('loginForm');
+    const usuarioInput = document.getElementById('usuario');
+    const passInput = document.getElementById('contrasena');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const usuario = usuarioInput.value.trim().toLowerCase();
+      const pass = passInput.value;
+
+      if (usuarios[usuario] && usuarios[usuario] === pass) {
+        // ✅ Credenciales correctas → redirigir
+        window.location.href = "index1.html";
+      } else {
+        // ❌ Error → mostrar alerta
+        alert("Usuario o contraseña incorrectos. Por favor, inténtalo nuevamente.");
+      }
+    });
+  })();
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
